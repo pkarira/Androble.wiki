@@ -1,6 +1,7 @@
-##Sample code for main activity
+##Sample code for MainActivity
 
-public class MainActivity extends BluetoothActivity {
+```java
+class MainActivity extends BluetoothActivity {
   com.example.thispc.testlibrary.BluetoothManager bm;
     receiceMessage rm;
     DeviceList dl;
@@ -93,3 +94,4 @@ public void send(View v)
         }
     }
 }
+```
