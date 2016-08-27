@@ -2,21 +2,21 @@
 
 ```java
 class MainActivity extends BluetoothActivity {
-  com.example.thispc.testlibrary.BluetoothManager bm;
+  BluetoothManager bm;
     receiceMessage rm;
     DeviceList dl;
     String type = "";
-    ListView l;
+    ListView l;//ListView for fetching list of detected devices
     int c=0;
-    EditText et1;
-    EditText et2;
-    private ArrayAdapter adapter;
+    EditText et1;//EditText for putting text
+    EditText et2;//EditText for putting playerId
+    private ArrayAdapter adapter;//adapter for listView
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        bm= com.example.thispc.testlibrary.BluetoothManager.getInstance();
+        bm= BluetoothManager.getInstance();
         rm = new receiceMessage();
         dl=new DeviceList();
         l = (ListView) findViewById(R.id.listView);
@@ -33,26 +33,16 @@ class MainActivity extends BluetoothActivity {
         l.setAdapter(adapter);
     }
 
-    public void client(View v) {
-        type = "client";
+    public void client(View v) { // Button setting type as CLIENT
+        type = "CLIENT";
         bm.Type(type);
     }
 
-    public void server(View v) {
-        type = "server";
+    public void server(View v) {//Button setting type as SERVER
+        type = "SERVER";
         bm.Type(type);
     }
-public void disconnect(View v)  {
-   Toast.makeText(getApplicationContext(), bm.disconnect(),Toast.LENGTH_LONG).show();
-}
-    public void clienttoclient (View v)  {
-        bm.clientToClient(et1.getText().toString(), Integer.parseInt(et2.getText().toString()));
-    }
-    public void devicelist(View v)
-    {
-        Toast.makeText(getApplicationContext(), bm.getAllConnectedDevices(),Toast.LENGTH_LONG).show();
-    }
-    public void start(View v) {
+ public void start(View v) {//button for starting the connection
          bm.setMessageObject(rm);
          bm.setListObject(dl);
         if (type.equals("client")) {
@@ -62,7 +52,15 @@ public void disconnect(View v)  {
            enableBluetooth();
         }
     }
-public void send(View v)
+public void clienttoclient (View v)  //Button for sending message from server to server
+{
+        bm.clientToClient(et1.getText().toString(), Integer.parseInt(et2.getText().toString()));
+    }
+    public void devicelist(View v)//button for getting list of all connected devices
+    {
+        Toast.makeText(getApplicationContext(), bm.getAllConnectedDevices(),Toast.LENGTH_LONG).show();
+    }
+public void send(View v)//Button for sending message from client to server or server to client
 {
     if (type.equals("client")) {
         bm.sendText(et1.getText().toString());
@@ -70,6 +68,11 @@ public void send(View v)
     if (type.equals("server")) {
         bm.sendText(et1.getText().toString(),Integer.parseInt(et2.getText().toString()));
     }
+public void disconnect(View v) //Button for disconnecting
+ {
+   Toast.makeText(getApplicationContext(), bm.disconnect(),Toast.LENGTH_LONG).show();
+}
+    
 }
     class receiceMessage implements Observer {
         @Override
