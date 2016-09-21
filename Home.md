@@ -6,7 +6,7 @@ class MainActivity extends BluetoothActivity {
     receiceMessage rm;
     DeviceList dl;
     String type = "";
-    ListView l;//ListView for fetching list of detected devices
+    ListView listview;//ListView for fetching list of detected devices
     int c=0;
     EditText et1;//EditText for putting text
     EditText et2;//EditText for putting playerId
@@ -19,10 +19,10 @@ class MainActivity extends BluetoothActivity {
         bm= BluetoothManager.getInstance();
         rm = new receiceMessage();
         dl=new DeviceList();
-        l = (ListView) findViewById(R.id.listView);
+        listview = (ListView) findViewById(R.id.listView);
         et1=(EditText)findViewById(R.id.editText);
         et2=(EditText)findViewById(R.id.editText2);
-        l.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+        listview.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 String itemValue = (String) l.getItemAtPosition(position);
@@ -30,7 +30,7 @@ class MainActivity extends BluetoothActivity {
             }
         });
         adapter = new ArrayAdapter(this, android.R.layout.simple_list_item_1);
-        l.setAdapter(adapter);
+        listview.setAdapter(adapter);
     }
 
     public void client(View v) { // Button setting type as CLIENT
@@ -52,7 +52,7 @@ class MainActivity extends BluetoothActivity {
            enableBluetooth();
         }
     }
-public void clienttoclient (View v)  //Button for sending message from server to server
+public void clienttoclient (View v)  //Button for sending message from client to client
 {
         bm.clientToClient(et1.getText().toString(), Integer.parseInt(et2.getText().toString()));
     }
