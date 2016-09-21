@@ -2,7 +2,7 @@
 
 ```java
 class MainActivity extends BluetoothActivity {
-  BluetoothManager bm;
+  BluetoothManager bluetoothManager;
     receiceMessage rm;
     DeviceList dl;
     String type = "";
@@ -16,7 +16,7 @@ class MainActivity extends BluetoothActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        bm= BluetoothManager.getInstance();
+        bluetoothManager= BluetoothManager.getInstance();
         rm = new receiceMessage();
         dl=new DeviceList();
         listview = (ListView) findViewById(R.id.listView);
@@ -26,7 +26,7 @@ class MainActivity extends BluetoothActivity {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 String itemValue = (String) l.getItemAtPosition(position);
-                bm.connectTo(itemValue);
+                bluetoothManager.connectTo(itemValue);
             }
         });
         adapter = new ArrayAdapter(this, android.R.layout.simple_list_item_1);
@@ -35,16 +35,16 @@ class MainActivity extends BluetoothActivity {
 
     public void client(View v) { // Button setting type as CLIENT
         type = "CLIENT";
-        bm.Type(type);
+        bluetoothManager.Type(type);
     }
 
     public void server(View v) {//Button setting type as SERVER
         type = "SERVER";
-        bm.Type(type);
+        bluetoothManager.Type(type);
     }
  public void start(View v) {//button for starting the connection
-         bm.setMessageObject(rm);
-         bm.setListObject(dl);
+         bluetoothManager.setMessageObject(rm);
+         bluetoothManager.setListObject(dl);
         if (type.equals("client")) {
             enableBluetooth();
         }
@@ -54,7 +54,7 @@ class MainActivity extends BluetoothActivity {
     }
 public void clienttoclient (View v)  //Button for sending message from client to client
 {
-        bm.clientToClient(et1.getText().toString(), Integer.parseInt(et2.getText().toString()));
+        bluetoothManager.clientToClient(et1.getText().toString(), Integer.parseInt(et2.getText().toString()));
     }
     public void devicelist(View v)//button for getting list of all connected devices
     {
@@ -63,10 +63,10 @@ public void clienttoclient (View v)  //Button for sending message from client to
 public void send(View v)//Button for sending message from client to server or server to client
 {
     if (type.equals("client")) {
-        bm.sendText(et1.getText().toString());
+        bluetoothManager.sendText(et1.getText().toString());
     }
     if (type.equals("server")) {
-        bm.sendText(et1.getText().toString(),Integer.parseInt(et2.getText().toString()));
+        bluetoothManager.sendText(et1.getText().toString(),Integer.parseInt(et2.getText().toString()));
     }
 public void disconnect(View v) //Button for disconnecting
  {
@@ -77,7 +77,6 @@ public void disconnect(View v) //Button for disconnecting
     class receiceMessage implements Observer {
         @Override
         public void update(Observable observable, Object data) {
-            Log.e("pulkit", "in received");
            final String msg = ((receivemsg)observable).getMessage();
             runOnUiThread(new Runnable() {
                 public void run() {
@@ -91,7 +90,7 @@ public void disconnect(View v) //Button for disconnecting
         public void update(Observable observable, Object data) {
             if(((deviceList)observable).getContent().equals("bluetooth enabled"))
             {
-                bm.scanClients();
+                bluetoothManager.scanClients();
             }else
             adapter.add(((deviceList)observable).getContent());
         }
