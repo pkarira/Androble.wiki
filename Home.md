@@ -45,10 +45,10 @@ class MainActivity extends BluetoothActivity {
  public void start(View v) {//button for starting the connection
          bluetoothManager.setMessageObject(rm);
          bluetoothManager.setListObject(dl);
-        if (type.equals("client")) {
+        if (type.equals("CLIENT")) {
             enableBluetooth();
         }
-        if (type.equals("server")) {
+        if (type.equals("SERVER")) {
            enableBluetooth();
         }
     }
@@ -58,14 +58,17 @@ public void clienttoclient (View v)  //Button for sending message from client to
     }
     public void devicelist(View v)//button for getting list of all connected devices
     {
-        Toast.makeText(getApplicationContext(), bm.getAllConnectedDevices(),Toast.LENGTH_LONG).show();
+         if(type.equals("SERVER"))
+        Toast.makeText(getApplicationContext(), bluetoothManager.getAllConnectedDevices(),Toast.LENGTH_LONG).show();
+        else 
+          bluetoothManager.getAllConnectedDevices();
     }
 public void send(View v)//Button for sending message from client to server or server to client
 {
-    if (type.equals("client")) {
+    if (type.equals("CLIENT")) {
         bluetoothManager.sendText(et1.getText().toString());
     }
-    if (type.equals("server")) {
+    if (type.equals("SERVER")) {
         bluetoothManager.sendText(et1.getText().toString(),Integer.parseInt(et2.getText().toString()));
     }
 public void disconnect(View v) //Button for disconnecting
